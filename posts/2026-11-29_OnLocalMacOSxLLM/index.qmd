@@ -7,8 +7,6 @@ categories: [ML]
 
 ## I don't have a category for this...
 
-So I got the new laptop after all, a MacBook Pro, M6. It wasn't cheap. But I had promised myself I would wait for the M6 (a few years ago now), and I would get a laptop with a fan (because... long multi-core runs turn the heat up on my MacBook Air M1, passive cooling won't cut it), and the moment it was on the market, well...
-
 A couple of details before we continue, and after updating the OS:
 
 - First, I had to go through **some lengths to get rid of all the Siri/AI stuff.** *Same on the iPhone*. (And I'm finding in spite of that, *my battery there is draining faster*... Although there are confounding factors, so IDK.)
@@ -23,15 +21,15 @@ $ fm serve
 
 ![serving the Mac's built-in local model](basic_fm_use.png){fig-align="center"}
 
-(I don't know how the code above is calculated, probably just some hash, but just in case... hide a bit of it just in case...)
+(*Yes, I did recently get myself an M6 MacBook Pro*. It was a long wait, and not the easiest of decisions. And the red thing... I just don't know how the code above is calculated, probably just some hash, but just in case... hide a bit of it just in case...)
 
-**Relevant note: One must accept the license for it beforehand.**
+**Relevant note: One must accept the license for the foundation model beforehand.**
 
 ``` bash
 $ sudo fm license
 ```
 
-(I have done my very best to go through the MacOS 27 License to ensure none of what I intend to do is going against it, and as far as I can tell, asking the chatbot locally on a Mac simple questions with nothing weird or questionable, should be just fine. Even over loopback to the API, which it provides. But I'm no lawyer, so please be responsible with your approval of the license!)
+(I have done my very best to go through the MacOS 27 License to ensure none of what I intend to do is going against it, and as far as I can tell, asking the chatbot locally on a Mac simple questions with nothing weird or questionable, should be just fine. Even over loopback to the API, which it provides. But **I'm no lawyer**, so please be responsible with your approval of the license!)
 
 ## Right, and so what?
 
@@ -111,7 +109,7 @@ Jokes aside, it might be an idea. See **I like the concept**: **Small, local mod
 
 However I'm still far from actual applications that can use this and make sense. And I'm yet to test even **creating tools**... But for now, **it's a start!**
 
-Also, an aside: the Foundation Model itself, "fm", can register tools too, apparently. It's just that I will be doing things in RStudio, and so I'll probably go the way of {ellmer} as the harness here.
+Also, an aside: the Foundation Model itself, "fm", can register tools too, apparently. It's just that if I choose to play around with this idea some more, I will be doing things in RStudio, and so I'll probably go the way of {ellmer} as the harness here.
 
 ## References
 
