@@ -170,7 +170,8 @@ Breaking the input data. Kinda works. Much faster. Not a great idea.
 
 ## Why I think twice about using LLMs
 
-- **Geopolitical** (e.g. Europe vs US/China) dependency,
+- Cybersecurity **risks** (e.g. prompt injection, but also hallucinations)
+- **geopolitical** (e.g. Europe vs US/China) dependency,
 - **educational** matters (how should we approach that),
 - **economical/societal** (in \~5 years, what happens if you can't pay \$200/month for a subscription? You own you calculator... You rent your thinking agent?),
 - **job** market issue (who hires juniors and compete? Who will be the seniors in 5 years),

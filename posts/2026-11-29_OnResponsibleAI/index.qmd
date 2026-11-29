@@ -1,0 +1,72 @@
+---
+title: "On the Responsibility of Decision Support Systems, and Interpretable Models"
+author: "Nico"
+date: "2026-11-29"
+categories: [ML, Decisions]
+---
+
+## It is not inocuous
+
+I was at a conference (about R, statistics, ML, data visualization & al.) a few days back. And during the welcome session, someone made a great speech about (in essence) the **responsibility tied to good data & statistics** in today's world.
+
+It was a bit **uncanny** because I had started reading [a book by Carissa Veliz, a philosopher, called "Prophecy"](https://www.carissaveliz.com/prophecy), which, at least from what I could gather from the first few chapters (and I'm reading it still right now, but I thought I'd make a pause for this post), was pointing to that **same concept**.
+
+And in any case, it **resonated with me because**, as my readers know by now, **I care about models interpretability**/explainability.
+
+![Motivations and warnings on data analysis & power...](OnDataAnalysisAndReponsibility.png){fig-align="center"}
+
+But I also **very much like the idea of data-driven decisions**. So let's back up a bit for a second.
+
+## How it started for me
+
+I know when it happened. 2011. I watched a movie, of all things: "[**Moneyball**](https://www.imdb.com/title/tt1210166/)" (starring Brad Pitt & Jonah Hill).
+
+I have re-watched it many times since. Maybe it's a stupid reason to change someone's focus and interest, but what can I say? That was it. It just **clicked**, it **made sense**. And so it **started**.
+
+Then one of the first books I read on the topic was ["Data Analysis with Open Source Tools" by P. K. Janert](https://www.oreilly.com/library/view/data-analysis-with/9781449389802/). If anything, that book confirmed the suspicion: I was in love with the topic of data analysis and **making decisions supported by data.** (And also, using **computers** to do just that...).
+
+That was the beginning of now a few years of studying the topic, 2 MSc (one was not "university official" though) and now even an ongoing PhD...
+
+## Maturation
+
+Here we are, about 15 years later, and I have had some time to digest and ponder. And as introduced above, there are **things to consider** when it comes to data analysis.
+
+A few weeks back I also read a novel, "Le Fondateur" by Giuliano Da Empoli (see picture) that was quite on point (and it was a good read too, more so because it's in French and the action happens in Spain, which was fun for me for purely personal reasons...).
+
+I have been known to **criticize so-called "blackbox" machine learning** (i.e. deep learning mostly), because I like to **understand why I make a decision**, and also because I care about the **responsibility tied to a decision**.
+
+Bad data collection, bad statistics or blackbox models (worse, the sum of the three...) can lead to bad decisions.
+
+Heck, *even with perfect data and perfect analysis, bad decisions can be made*, of course. But I want to believe it's just a **bit less probable** (provided *good intent*, which... Well...).
+
+A note: All the more reason to be **more careful with it**. Not long ago, because *I was in a hurry*, I *used data to justify a decision,* only to realize (minutes later) that the *query was wrong and hence the data presented was incorrect*. I **communicated immediately the error**. I believe it didn't have real consequence in the end (thank goodness)... That time.
+
+So maybe, let's just say: **bad data and bad analysis augment the risk of poor decisions.**
+
+And so for quite some time I have preferred explainable ML, and I explained this a bit [here](https://kaizen-r.github.io/others/FromHobbyToPhDwR.html#/paradox), from a short session I presented this past week, for example (but I have written a bit about the topic in the past).
+
+## Conclusions
+
+This is just a note, really. Yet I believe it is an **important** one.
+
+These things explain a bit **why I care about what I care about today**. I very much like the whole concept of Machine Learning, all of it. It uses computers, it "learns" (RL is particularly fun in that sense), it's something related I guess to the fact that **I grew in the right time for it...** (And somehow I was lucky that it just so happened to interest me a lot, although I'm sure there are plenty of serendipitous factors that made it so...)
+
+But it also **comes with a responsibility**. Those of us that like **data-driven decisions must reckon there are consequences**.
+
+Maybe we "shield" ourselves by supporting ourselves on data. That was if something goes wrong later, it's "kinda' not our fault".
+
+How many decisions today are made with the excuse of some data analysis? I do believe, at most large scales at least... Many. **Most, even. And these decisions have consequences!**
+
+So just... Consider these things when you make a decision.
+
+- Do you trust the decision support system?
+
+- Is it aligned with your expectation?
+
+- Is your own expectation justified?
+
+- Should you revisit the data, the analysis?
+
+- ...
+
+In a world of genAI Chatbots being asked all sorts of questions, some of them with real consequence, please, **be critical.** **Judgement is yours**, and as far as I know, for now, so are the **decision you make** and the **responsibility** that goes with it.
