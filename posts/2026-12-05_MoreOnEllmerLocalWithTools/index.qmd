@@ -82,6 +82,8 @@ It's actually fun:
 
 ![One can "read" pictures and extract information from them, too](interpreting_images.png){fig-align="center"}
 
+It's not perfect though, if I ask for y value for x=-10 or 0, it makes stuff up... Oh well...
+
 ## Conclusions
 
 Really fun indeed, today.

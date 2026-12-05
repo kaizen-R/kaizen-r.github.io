@@ -6976,6 +6976,6 @@
     "href": "posts/2026-12-05_MoreOnEllmerLocalWithTools/index.html#one-last-note-reading-images",
     "title": "{ellmer} Tool Calling and Local Small Mac Model",
     "section": "One last note: Reading images",
-    "text": "One last note: Reading images\nIt’s actually fun:\n\n\n\nOne can “read” pictures and extract information from them, too"
+    "text": "One last note: Reading images\nIt’s actually fun:\n\n\n\nOne can “read” pictures and extract information from them, too\n\n\nIt’s not perfect though, if I ask for y value for x=-10 or 0, it makes stuff up… Oh well…"
   }
 ]
