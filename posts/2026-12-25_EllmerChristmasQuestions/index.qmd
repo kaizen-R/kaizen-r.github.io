@@ -1,0 +1,124 @@
+---
+title: "More {ellmer} Tool Calling and SLM"
+author: "Nico"
+date: "2026-12-25"
+categories: [ML]
+---
+
+## Some Christmas fun...
+
+I am impressed with what others do with the most powerful GenAI agents. But I still am curious about simpler models becoming capable...
+
+![Intro: Giving SLM capabilities](intro.png)
+
+## Context
+
+A family member yesterday was showing us what they did over about a week with their Claude agent(s). They generated a couple of tailored video-games for their daughters. Crazy stuff!
+
+They use Claude Code very actively, and leave it demands at night and let it work at problems for hours. They use it carefully too, not giving it too much access (although one might disagree with what "too much" means here...).
+
+They had done their homework. They had tested the programming language for the game and got acquainted first. They laid out lots of .md files to guide Claude and give it rules.
+
+Then they unleashed the agents, a few of them. Agents testing interactively the releases of the game, that kind of thing. Several features a day...
+
+The way one would expect a "10x" engineer would go.
+
+And heck, the resulting 2 games were impressive. And I saw first hand the process, the computer open, cranking in the other room, the new prompts every few hours to ensure it never stops working...
+
+I am well aware of all this. Admittedly it's always fun to see it "live". It is super impressive. No doubt.
+
+And yet...
+
+## Looking in a (slightly) different direction
+
+I've been busy, so I didn't progress much, but you've seen it ([here](https://kaizen-r.github.io/posts/2026-11-29_OnLocalMacOSxLLM/) and [here](https://kaizen-r.github.io/posts/2026-12-05_MoreOnEllmerLocalWithTools/)), my interest for some reason is not so much in the above (impressive as it may be).
+
+I still want to make use of a small language model (SLM) with fully local-inference. One which is not nearly as powerful as the one used in the last section above.
+
+And I still want to make that SLM somehow useful. In its own right.
+
+By giving it tools. This is nothing new, this is not frontier stuff or even interesting to mostly anyone... Except for me :D
+
+## Today's test: Calendar info
+
+So I am still at the very early conceptual stage.
+
+An LLM doesn't in itself know anything about today per-se. A big model will however have good answers, something like this, by Gemini, for Christmas day of 2026:
+
+![Gemini gets to the point easily](Gemini_gets_it.png)
+
+For such a (rather obvious) scenario, the Mac's local "fm" will (only sometimes) get to the point too:
+
+![FM apparently recognizes (sometimes) the right thing](baseline_fm.png)
+
+If you don't tell the date exactly, the chatbot doesn't know what to do about "today".
+
+For example, Gemini needs tools to do its job too here, and that's where this will all get together for today:
+
+![When it doesn't know, Gemini knows to ask](Gemini_calls_tools_too.png)
+
+## Today's tooling
+
+### System Prompt Context
+
+First, one can launch a chatbot in {ellmer} and give it contextual data over the system prompt. That's quite straight forward, something like so:
+
+![Easily add context upon launch of the chatbot through system prompt](easy_context_for_fm.png)
+
+You'd think that helps. And in fact it does for that data point, and yet, observe:
+
+![Now it knows what today is, and makes the rest up as it goes...](first_try_with_system_prompt.png)
+
+Somehow it lost track of the Christmas detail. And it made up the day of the week!
+
+I am sure, with a big, new LLM, that wouldn't happen. Try it with Gemini, Perplexity, ChatGPT, or Claude, they all will answer perfectly about Christmas. I hope in today's versions, they also won't make up the day of the week.
+
+Now, I have a "bad" SLM, that knows what today is. Can I make it better?
+
+### A basic calendar tool
+
+We could go online and get info from a website (much like what Gemini did above), but this is just a simple demo.
+
+![My own calendar data](calendar_csv.png)
+
+We could point the "agent" to a personal calendar too, that's beside the point for today.
+
+Next, we want to get the agent to use the calendar. Let's make it simple for now:
+
+![Giving text back to an agent with actual data...](calendar_leveraging_tool.png)
+
+Then give {ellmer} what it needs to register the tool with the SLM:
+
+![Tool registration preparation](prepping_the_tool.png)
+
+All you need now is to make sure the agent registers the tool.
+
+And then, "magic":
+
+![Now it uses the tool for a date...](getting_better.png)
+
+## Imperfect trick
+
+Another (relevant) issue is... What if the Language Model "decides" to not use the tools you give it?
+
+That's a possibility. For now, I can only nudge it, by telling it (through system prompt) that if the user (me) starts a prompt with "/t", then it should look things up in its toolbox before answering.
+
+![Sometimes, this still shows its limits...](Better_but_still.png)
+
+Of course, the SLM could still skip that instruction, and well, there is little I can do about that (at least for now).
+
+That is a big deal. Because it will hence *sometimes* make stuff up like it did before.
+
+## Conclusions
+
+We're scratching the surface a bit more now.
+
+The issue with the SLM not calling a tool, I'll have to think about. Because it's not easy to solve, and it is a problem.
+
+There are ways to tell ellmer to do things before/after interacting with the SLM. Maybe I can get the SLM to include something, some keyword, in the result if it calls a tool, and then run something like regular expression checks on said results to somehow check the answer was generated with tool call. Still then, the SLM could make up the adding of the keyword. Or it could call the tool and still make up a different answer than what it got...
+
+The thing with these Language Models, as they stand today, particularly the smaller ones, is you still cannot trust them fully. Yes, it's worse with Small Language Models. And my tools can't fully account for that, however many I give to {ellmer} to register.
+
+Maybe I'll continue with this... Some other time.
+
+Happy holidays!
