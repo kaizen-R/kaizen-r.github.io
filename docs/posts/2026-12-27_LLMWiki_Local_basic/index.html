@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Nico">
+<meta name="dcterms.date" content="2026-12-27">
+
+<title>The SLM Wiki, fully local, somewhat manual (for now) – Kaizen-R.com new home</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-445b8638c3d06994fee0907d791121c4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-fixed fullcontent quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top quarto-banner">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Kaizen-R.com new home</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/kaizen-R"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<header id="title-block-header" class="quarto-title-block default page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-body">
+      <h1 class="title">The SLM Wiki, fully local, somewhat manual (for now)</h1>
+                                <div class="quarto-categories">
+                <div class="quarto-category">ML</div>
+              </div>
+                  </div>
+  </div>
+    
+  
+  <div class="quarto-title-meta">
+
+      <div>
+      <div class="quarto-title-meta-heading">Author</div>
+      <div class="quarto-title-meta-contents">
+               <p>Nico </p>
+            </div>
+    </div>
+      
+      <div>
+      <div class="quarto-title-meta-heading">Published</div>
+      <div class="quarto-title-meta-contents">
+        <p class="date">December 27, 2026</p>
+      </div>
+    </div>
+    
+      
+    </div>
+    
+  
+  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content quarto-banner-title-block" id="quarto-document-content">
+
+
+
+
+
+<section id="i-should-really-go-back-to-more-serious-stuff.." class="level2">
+<h2 class="anchored" data-anchor-id="i-should-really-go-back-to-more-serious-stuff..">I should really go back to more serious stuff..</h2>
+<p>There is a fashionable topic around me, the “LLM Wiki”. Why not approximate it my own simplistic way?</p>
+</section>
+<section id="the-slm-wiki" class="level2">
+<h2 class="anchored" data-anchor-id="the-slm-wiki">The SLM Wiki</h2>
+<p>So I just keep going: Small, fully local model. Now to serve me my (very own) information. Bare with me.</p>
+<p>If you ask MacOSX’s “fm” (specifically right now it’s “AFM 3 Core Advance”, in case you wonder) to tell you about decorators, in R, it might… Do its own thing. It tries, but it doesn’t quite work. It answers (too) confidently and is not totally wrong, at least on the concept. But the code won’t work as-is (for sure!). I do NOT blame the model here. It’s small, I know it. Here I ask it rather weird/specific questions, so I don’t expect magic…</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="bad_decorator.png" class="img-fluid figure-img"></p>
+<figcaption>Defaults are not great</figcaption>
+</figure>
+</div>
+<p>But what if I gave it the info it needs?</p>
+<p>Indeed, me giving it the info it needs makes the whole thing… Weird. Because it means I have the info. So why store it to retrieve it later, you might ask… But what can I say? I often… Forget.</p>
+<p>For instance, some basic things in code, I keep coming back to. If I ever expect the SLM to be helpful with my code (not the best idea out there these days, why with “coding being solved”… But it’s just an example!), I will need to give it the things I know I will need.</p>
+<p>One such example is the decorator in R. It’s not complicated. Heck there is even a package for it (but I like keeping things small, so the fewer packages, the better).</p>
+<p>Anyhow, think of it as your “own knowledge base”. Can we make one work with an SLM?</p>
+</section>
+<section id="basic-idea-tags" class="level2">
+<h2 class="anchored" data-anchor-id="basic-idea-tags">Basic idea: Tags</h2>
+<p>What if I stored key information in files, in which the very first line is made up of tags. Now I don’t always even recall the right name for something, but I can recall different ideas around it. I could save these, as keywords, in a line of “tags”, on which to grep. (Or I could simply grep keywords across a file, but there is an issue there: Some stuff will appear in many files, while not necessarily being specifically on one topic… IDK, I’ll have to give this a spin or two… For now I’m just laying down the concept and a test…)</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="adding_wiki_files.png" class="img-fluid figure-img"></p>
+<figcaption>Adding knowledge to the knowledge base and index it with tags</figcaption>
+</figure>
+</div>
+<p>Then, I can go through a set of wiki files, loading tags from each one, then checking for the right keyword, and if there is a match, give the SLM only the context information it needs from that very specific file (in .md format, as it is fashionable… And easy to read in RStudio). <strong>Limiting</strong> the number of files <strong>actually read into the SLM memory</strong> is important because it has a <strong>small window</strong>… (of 8k tokens in my case, if I’m not mistaken.)</p>
+<p>Now obviously, this is simplistic. I might need to go into a tree of folders, by topic, and then drill down into that… Maybe have a 2-3 steps search thing… That’s yet to be decided…</p>
+<p>But for the simplest version, it’s working:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="better_decorator.png" class="img-fluid figure-img"></p>
+<figcaption>Working decorator, nicely shown by {ellmer} and fm - while offline</figcaption>
+</figure>
+</div>
+</section>
+<section id="the-wiki-itself" class="level2">
+<h2 class="anchored" data-anchor-id="the-wiki-itself">The “wiki” itself</h2>
+<p>This is where the trick gets more involved. Creating the wiki itself. My personal knowledge base.</p>
+<p>I will need to create .md files, one per set of tags/keywords. Summarizing relevant information. Stuff I “know”, I guess. But this might take time. I think it might grow over time, if I continue on this topic. Why not include (open) book chapters, or sections, things like “Advanced R” which I come back to often? Why not include topical conversations on data encoding, information, machine learning best practices, how to write a paper, all that… Tailored to my needs, that is.</p>
+<p>I should probably just create the files with an LLM (with big L to start, “Large” models). With some basic rules, like long tags line, specific sections to always include in a certain order… It could be about how to program more “functional”. How to use “microbenchmark”, or “foreach-%dopar%”. Or as said, more toward my PhD topics, techniques to encode into binary some real-valued variables, boosting, LaTeX samples, reference papers inventories (I have quite a few, on UCS, XCS, implementations, benchmarks, known applicable datasets for LCS, all that…). You get the point.</p>
+<p>If I grow a wiki, and keep it neatly organized, choosing (very) carefully the keywords/topics, I could probably get somewhere.</p>
+<p>(Maybe I can later also keep track of what I actually use, and hence of what is mostly useless, so I can trim the thing down regularly… Creating one’s own solution must account for TCO, not only the creation point, but also the maintenance… That’s something I feel is often overlooked… A key aspect of build vs buy, for instance.)</p>
+</section>
+<section id="two-types-of-knowledge-merged" class="level2">
+<h2 class="anchored" data-anchor-id="two-types-of-knowledge-merged">Two types of knowledge, merged</h2>
+<p>So far, I’ve shown somewhat stupid examples, I’m aware.</p>
+<p>But here is <strong>the twist</strong>: The SLM is not great in itself (and again, that’s fair!), but it’s already not bad either. Sure it lacks relevant contextual awareness. But it can also maintain a (dumb) conversation quite coherently on its own. So what if I gave it knowledge first, through say the wiki, and <strong>then</strong> asked it to iterate from there? <strong>Use the SLM basic semantic capabilities, natural interaction/interface, then supported by better/fresher data?</strong></p>
+<p>The thing is, all the tools I could discuss (including the 2 or 3 I have shown over the last few blog entries) can be self-standing functions (they are!). But <strong>they also are very limited.</strong></p>
+<p><strong>The sum of both the SLM capabilities and the tools, that’s the sweet spot I’m looking for here.</strong></p>
+<p>Here is a result, where I asked over two questions to add “logging” functionality to the decorator in the example from my wiki, to the Mac’s Foundation model (my SLM for these examples), fully locally (I’m actually on a plane while writing this):</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="best_of_two_worlds.png" class="img-fluid figure-img"></p>
+<figcaption>Base information from the wiki, then the SLM iterates from there</figcaption>
+</figure>
+</div>
+<p>And heck, it’s definitely a bit better!</p>
+</section>
+<section id="conclusion" class="level2">
+<h2 class="anchored" data-anchor-id="conclusion">Conclusion</h2>
+<p>I don’t know why I keep looking into this, but at least it’s fun (while distracting me from other more priority stuff), and well, I’m also laying down some of the building blocks of a potentially bigger thing… This my little “hybrid approach” of sorts, of SLM with more tailored tools, is showing some (minimal) promise anyway, as an overall approach… i.e.&nbsp;it’s not completely wasted time.</p>
+<p>Having my own knowledge base of sorts is not a bad idea regardless of using genAI on top of it, or not using it at all.</p>
+<p>Instead of looking up again and again the same Internet references, I can have some stuff available at all times. Backed up. “Grep-able” if not indexed… Even with only that and a small search, even from the OS… It’s something I’ve meant to do for a long long time anyway. (And who knows if I go into building an ontology (!) and a graph out of it for more efficient indexing and cleverer search)</p>
+<p>I might also need to throw in the reading of (legally acquired, and all read by yours truly, mind you) papers from PDF into said Knowledge base…</p>
+<p>Another possibility: I have underlined many passages from many books, that could become citations, which I have never (yet) collected centrally…</p>
+<p>But <strong>then add this other variable</strong>: <strong>Small models are getting better and better</strong>. If (that’s unclear for now) the current trend holds, local inference has a bright future. And then with the mix of my own knowledge base plus a good-enough SLM for local inference, I could get my small version of a personal assistant (the way everyone uses Claude today…), but tailored to my needs, and paying zero tokens and having no dependency on Anthropic, OpenAI… Or even a stable Internet connection, which for travelling is good news.</p>
+<p>Other things I could do (but <strong>probably won’t write up here</strong>, because the topic is clear enough by now):</p>
+<p>For example a tool for Internet news, whereby I short-list some sites, parse each manually (reducing greatly the risk of prompt injection) for relevant content… (Yes, pretty much that’s an RSS feed, I know…) So I can throw in fresh content, or at least get my SLM to (securely) summarize stuff every morning… I’ve done already a version of this a (long) while back at work… It worked… I can re-do it.</p>
+<p>Again, <strong>not rocket science</strong> (as usual), I am aware. None of it. But fun.</p>
+<p>Agentic workflows would be another matter. Or an actual implementation of local SLM-based multi-agentic work.That might be more interesting. Some day maybe I will look into that. (I find the topic of optimizing multi-agentic workflows is a fun topic in its own right, with no need to discuss language models or generative AI…)</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

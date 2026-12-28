@@ -1,0 +1,92 @@
+---
+title: "The SLM Wiki, fully local, somewhat manual (for now)"
+author: "Nico"
+date: "2026-12-27"
+categories: [ML]
+---
+
+## I should really go back to more serious stuff..
+
+There is a fashionable topic around me, the "LLM Wiki". Why not approximate it my own simplistic way?
+
+## The SLM Wiki
+
+So I just keep going: Small, fully local model. Now to serve me my (very own) information. Bare with me.
+
+If you ask MacOSX's "fm" (specifically right now it's "AFM 3 Core Advance", in case you wonder) to tell you about decorators, in R, it might... Do its own thing. It tries, but it doesn't quite work. It answers (too) confidently and is not totally wrong, at least on the concept. But the code won't work as-is (for sure!). I do NOT blame the model here. It's small, I know it. Here I ask it rather weird/specific questions, so I don't expect magic...
+
+![Defaults are not great](bad_decorator.png)
+
+But what if I gave it the info it needs?
+
+Indeed, me giving it the info it needs makes the whole thing... Weird. Because it means I have the info. So why store it to retrieve it later, you might ask... But what can I say? I often... Forget.
+
+For instance, some basic things in code, I keep coming back to. If I ever expect the SLM to be helpful with my code (not the best idea out there these days, why with "coding being solved"... But it's just an example!), I will need to give it the things I know I will need.
+
+One such example is the decorator in R. It's not complicated. Heck there is even a package for it (but I like keeping things small, so the fewer packages, the better).
+
+Anyhow, think of it as your "own knowledge base". Can we make one work with an SLM?
+
+## Basic idea: Tags
+
+What if I stored key information in files, in which the very first line is made up of tags. Now I don't always even recall the right name for something, but I can recall different ideas around it. I could save these, as keywords, in a line of "tags", on which to grep. (Or I could simply grep keywords across a file, but there is an issue there: Some stuff will appear in many files, while not necessarily being specifically on one topic... IDK, I'll have to give this a spin or two... For now I'm just laying down the concept and a test...)
+
+![Adding knowledge to the knowledge base and index it with tags](adding_wiki_files.png)
+
+Then, I can go through a set of wiki files, loading tags from each one, then checking for the right keyword, and if there is a match, give the SLM only the context information it needs from that very specific file (in .md format, as it is fashionable... And easy to read in RStudio). **Limiting** the number of files **actually read into the SLM memory** is important because it has a **small window**... (of 8k tokens in my case, if I'm not mistaken.)
+
+Now obviously, this is simplistic. I might need to go into a tree of folders, by topic, and then drill down into that... Maybe have a 2-3 steps search thing... That's yet to be decided...
+
+But for the simplest version, it's working:
+
+![Working decorator, nicely shown by {ellmer} and fm - while offline](better_decorator.png)
+
+## The "wiki" itself
+
+This is where the trick gets more involved. Creating the wiki itself. My personal knowledge base.
+
+I will need to create .md files, one per set of tags/keywords. Summarizing relevant information. Stuff I "know", I guess. But this might take time. I think it might grow over time, if I continue on this topic. Why not include (open) book chapters, or sections, things like "Advanced R" which I come back to often? Why not include topical conversations on data encoding, information, machine learning best practices, how to write a paper, all that... Tailored to my needs, that is.
+
+I should probably just create the files with an LLM (with big L to start, "Large" models). With some basic rules, like long tags line, specific sections to always include in a certain order... It could be about how to program more "functional". How to use "microbenchmark", or "foreach-%dopar%". Or as said, more toward my PhD topics, techniques to encode into binary some real-valued variables, boosting, LaTeX samples, reference papers inventories (I have quite a few, on UCS, XCS, implementations, benchmarks, known applicable datasets for LCS, all that...). You get the point.
+
+If I grow a wiki, and keep it neatly organized, choosing (very) carefully the keywords/topics, I could probably get somewhere.
+
+(Maybe I can later also keep track of what I actually use, and hence of what is mostly useless, so I can trim the thing down regularly... Creating one's own solution must account for TCO, not only the creation point, but also the maintenance... That's something I feel is often overlooked... A key aspect of build vs buy, for instance.)
+
+## Two types of knowledge, merged
+
+So far, I've shown somewhat stupid examples, I'm aware.
+
+But here is **the twist**: The SLM is not great in itself (and again, that's fair!), but it's already not bad either. Sure it lacks relevant contextual awareness. But it can also maintain a (dumb) conversation quite coherently on its own. So what if I gave it knowledge first, through say the wiki, and **then** asked it to iterate from there? **Use the SLM basic semantic capabilities, natural interaction/interface, then supported by better/fresher data?**
+
+The thing is, all the tools I could discuss (including the 2 or 3 I have shown over the last few blog entries) can be self-standing functions (they are!). But **they also are very limited.**
+
+**The sum of both the SLM capabilities and the tools, that's the sweet spot I'm looking for here.**
+
+Here is a result, where I asked over two questions to add "logging" functionality to the decorator in the example from my wiki, to the Mac's Foundation model (my SLM for these examples), fully locally (I'm actually on a plane while writing this):
+
+![Base information from the wiki, then the SLM iterates from there](best_of_two_worlds.png)
+
+And heck, it's definitely a bit better!
+
+## Conclusion
+
+I don't know why I keep looking into this, but at least it's fun (while distracting me from other more priority stuff), and well, I'm also laying down some of the building blocks of a potentially bigger thing... This my little "hybrid approach" of sorts, of SLM with more tailored tools, is showing some (minimal) promise anyway, as an overall approach... i.e. it's not completely wasted time.
+
+Having my own knowledge base of sorts is not a bad idea regardless of using genAI on top of it, or not using it at all.
+
+Instead of looking up again and again the same Internet references, I can have some stuff available at all times. Backed up. "Grep-able" if not indexed... Even with only that and a small search, even from the OS... It's something I've meant to do for a long long time anyway. (And who knows if I go into building an ontology (!) and a graph out of it for more efficient indexing and cleverer search)
+
+I might also need to throw in the reading of (legally acquired, and all read by yours truly, mind you) papers from PDF into said Knowledge base...
+
+Another possibility: I have underlined many passages from many books, that could become citations, which I have never (yet) collected centrally...
+
+But **then add this other variable**: **Small models are getting better and better**. If (that's unclear for now) the current trend holds, local inference has a bright future. And then with the mix of my own knowledge base plus a good-enough SLM for local inference, I could get my small version of a personal assistant (the way everyone uses Claude today...), but tailored to my needs, and paying zero tokens and having no dependency on Anthropic, OpenAI... Or even a stable Internet connection, which for travelling is good news.
+
+Other things I could do (but **probably won't write up here**, because the topic is clear enough by now):
+
+For example a tool for Internet news, whereby I short-list some sites, parse each manually (reducing greatly the risk of prompt injection) for relevant content... (Yes, pretty much that's an RSS feed, I know...) So I can throw in fresh content, or at least get my SLM to (securely) summarize stuff every morning... I've done already a version of this a (long) while back at work... It worked... I can re-do it.
+
+Again, **not rocket science** (as usual), I am aware. None of it. But fun.
+
+Agentic workflows would be another matter. Or an actual implementation of local SLM-based multi-agentic work.That might be more interesting. Some day maybe I will look into that. (I find the topic of optimizing multi-agentic workflows is a fun topic in its own right, with no need to discuss language models or generative AI...)
