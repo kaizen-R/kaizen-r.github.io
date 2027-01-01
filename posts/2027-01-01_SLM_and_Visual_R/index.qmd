@@ -1,0 +1,91 @@
+---
+title: "Local SLM and Visual Data Interfaces"
+author: "Nico"
+date: "2027-01-01"
+categories: [ML]
+---
+
+## The approach is more capable than it seems
+
+The mix of some R functions and a small language model, can make for a better tool than the SLM on its own.
+
+I needed to change some stuff to get this to work but...
+
+## Interactive graph output
+
+If one modifies the {shinychat} setup to make an actual Shiny App, and then uses the {ellmer} ContentToolResult() function, with something like so:
+
+``` r
+#...
+p <- ggplot2::ggplot(t_df,
+                     ggplot2::aes(x=x, y=y)) +
+    ggplot2::geom_line(colour=chosen_color)
+
+## Shinychat output
+ellmer::ContentToolResult(
+    value = paste0("Plot of the requested function. Line color is ",
+                   chosen_color,
+                   ".Saved in file: ",
+                   t_path,
+                   " in case you need to check info about the generated graph."),
+    extra = list(
+        display = shinychat::tool_result_display(
+            title = paste0("User function plot: y=", a, "x+",b),
+            html = plotly::ggplotly(p),
+            open = TRUE
+        )
+    )
+)
+```
+
+Then one can produce plotly compatible plots and include the "card" directly in the chatbox:
+
+![Better Graph output, somewhat interactive, in chat interface](interactive_plots.png)
+
+## Drag & Drop image input
+
+The other cool thing is the SLM, again, is not too bad itself, and it can do some basic visual analysis, see the below.
+
+To get there, the default shinychat didn't cut it, but this slightly modified version to create a ShinyApp did:
+
+``` r
+library(shiny)
+library(shinychat)
+
+source("R/toolbox.R")
+
+client <- ellmer::chat_openai_compatible(
+    base_url = "http://localhost:1976/v1",
+    model = "system",
+    credentials = NULL,
+    system_prompt =
+        paste("Respond to the user as succinctly as possible. You may receive pictures. \
+  If the user starts a prompt with /t look into your tools before answering.\
+  For reference, today is:", Sys.Date(), ".")
+)
+client$register_tool(tool_plot_axb)
+client$register_tool(tool_date_info)
+client$register_tool(tool_wiki)
+client$register_tool(tool_RSS)
+
+ui <- bslib::page_fillable(
+    chat_ui("chat", greeting = "A chat helper!")
+)
+server <- function(input, output, session) {
+    chat_server("chat", client)
+}
+shinyApp(ui, server)
+```
+
+Here, after dragging a picture into the chatbox:\
+![Drag a picture of two input graphs, and the model will analyse it...](Drag_and_drop_image_analysis.png)
+
+And the proposed visual analysis is in fact not too bad.
+
+## Conclusions
+
+The other tools didn't change, and still work as expected.
+
+Analyzing pictures will spend a few tokens though. So this whole thing still works for short sessions, but I'll need to consider running different chat sessions, more or less interactive each, and coordinate analysis into one main session... Maybe.
+
+A shared storage folder might help too. IDK.
