@@ -1,0 +1,64 @@
+---
+title: "Local SLM and PDFs, bypassing the memory window"
+author: "Nico"
+date: "2027-01-02"
+categories: [ML]
+---
+
+## The key issue is the model's memory window...
+
+Can I (somewhat) bypass the window limit of the SLM?
+
+"Kinda"...
+
+## Separate the chat session
+
+Summarizing a PDF will consume the model window real fast. And there is no two ways about the limit, *if a PDF is too large in content, this won't work*, and will in fact break the whole ShinyApp...
+
+But, if the PDF fits, I can choose to summarize it in a **separate chat session**! And then forward the summary to the main chatbot session.
+
+The trick is then to manage the PDF input separately, adding a fileInput box in the ShinyApp, and then:
+
+``` r
+#...
+observeEvent(input$my_pdf, {
+    
+    pdf_text <- pdftools::pdf_text(input$my_pdf$datapath)
+    print(pdf_text)
+    
+    t_chat <- ellmer::chat_openai_compatible(
+        base_url = "http://localhost:1976/v1",
+        model = "system",
+        credentials = NULL,
+        system_prompt = "Summarize text"
+    ) ## Separate chat session!
+    
+    chat_append("chat", ## Main Chat UI element
+                t_chat$chat(pdf_text) ## send the pre-summarized text           
+    )
+})
+```
+
+Moreover, the {pdftools} is a handy help to extract the PDF text content, for this example.
+
+And then pass that to the Language Model.
+
+![Summarizing PDF while protecting the main chat memory window](and_PDF_too.png)
+
+## Conclusions
+
+By now I can get the AFM 3 Core Advanced fully local ("system") inference to manage:
+
+- Input pictures with drag and drop (not my work, shinychat stuff), which the model itself is capable of interpreting
+
+- accept and summarzie PDF files (had to trick the shinychat a bit)
+
+- Generate and analyze simple graphs (with corresponding tools)
+
+- Use simple calendar information and be aware of the current date
+
+- Use my own knowledge base in the form of a local collection of markdown files as a kind of wiki
+
+- Or get news and summarize them for me (from chosen RSS feeds in the example)
+
+**All with fully local inference**. i.e. If not needing the news functionality, this also can work fully offline.
